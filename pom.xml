@@ -58,8 +58,7 @@
         <module>tulip</module>
         <module>tulip-base</module>
         <module>tulip-impl-spi</module>
-        <module>tulip-impl-libc</module>
-        <module>tulip-impl-kernel32</module>
+        <module>tulip-impl-linux</module>
     </modules>
 
     <dependencies>

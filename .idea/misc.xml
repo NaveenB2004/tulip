@@ -10,6 +10,12 @@
         <option value="$PROJECT_DIR$/pom.xml" />
       </list>
     </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/tulip-impl-kernel32/pom.xml" />
+        <option value="$PROJECT_DIR$/tulip-impl-libc/pom.xml" />
+      </set>
+    </option>
   </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_25" project-jdk-name="27" project-jdk-type="JavaSDK" />
 </project>
