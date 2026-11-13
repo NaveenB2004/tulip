@@ -26,7 +26,7 @@
         </dependency>
         <dependency>
             <groupId>org.cyanworks</groupId>
-            <artifactId>tulip-impl-spi</artifactId>
+            <artifactId>tulip-spi</artifactId>
             <version>1.0.0-SNAPSHOT</version>
         </dependency>
     </dependencies>

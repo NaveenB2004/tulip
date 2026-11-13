@@ -57,7 +57,7 @@
     <modules>
         <module>tulip</module>
         <module>tulip-base</module>
-        <module>tulip-impl-spi</module>
+        <module>tulip-spi</module>
         <module>tulip-impl-linux</module>
     </modules>
 

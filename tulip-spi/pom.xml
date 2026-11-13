@@ -10,13 +10,13 @@
         <version>1.0.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>tulip-impl-spi</artifactId>
+    <artifactId>tulip-spi</artifactId>
     <packaging>jar</packaging>
     <version>1.0.0-SNAPSHOT</version>
 
-    <name>Tulip implementation SPI</name>
+    <name>Tulip SPI</name>
     <description>
-        Tulip implementation service provider interface
+        Tulip service provider interface for implementations
     </description>
 
     <dependencies>
