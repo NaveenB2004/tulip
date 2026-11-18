@@ -11,8 +11,8 @@
     <file url="file://$PROJECT_DIR$/tulip-impl-libc/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/tulip-impl-linux/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/tulip-impl-linux/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/tulip-impl-spi/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/tulip-impl-spi/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/tulip-spi/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/tulip-spi/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/tulip/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/tulip/src/main/resources" charset="UTF-8" />
   </component>
