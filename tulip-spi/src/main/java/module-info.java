@@ -1,2 +1,3 @@
-module org.cyanworks.tulip.impl.spi {
+module org.cyanworks.tulip.spi {
+    exports org.cyanworks.tulip.spi;
 }
