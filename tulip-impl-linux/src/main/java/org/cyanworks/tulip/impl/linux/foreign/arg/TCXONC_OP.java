@@ -1,4 +1,4 @@
-package org.cyanworks.tulip.impl.linux.foreign.bitmask;
+package org.cyanworks.tulip.impl.linux.foreign.arg;
 
 public final class TCXONC_OP {
     public static final int TCOOFF = 0;        /* Suspend output */

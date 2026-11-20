@@ -1,4 +1,4 @@
-package org.cyanworks.tulip.impl.linux.foreign.bitmask;
+package org.cyanworks.tulip.impl.linux.foreign.arg;
 
 public final class C_OFLAG {
     // asm-generic/termbits-common.h

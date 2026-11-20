@@ -1,4 +1,4 @@
-package org.cyanworks.tulip.impl.linux.foreign.bitmask;
+package org.cyanworks.tulip.impl.linux.foreign.arg;
 
 public final class TCFLSH_OP {
     public static final int TCIFLUSH = 0;        /* Discard data received but not yet read */

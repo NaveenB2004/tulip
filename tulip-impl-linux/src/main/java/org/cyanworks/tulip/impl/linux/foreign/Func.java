@@ -6,7 +6,7 @@ import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 
-public final class Functions {
+public final class Func {
     private static final Linker linker = Linker.nativeLinker();
     private static final MemorySegment ioctlMemSeg = linker.defaultLookup().findOrThrow("ioctl");
 

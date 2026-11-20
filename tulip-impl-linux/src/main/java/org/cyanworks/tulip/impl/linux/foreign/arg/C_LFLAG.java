@@ -1,4 +1,4 @@
-package org.cyanworks.tulip.impl.linux.foreign.bitmask;
+package org.cyanworks.tulip.impl.linux.foreign.arg;
 
 public final class C_LFLAG {
     public static final int ISIG = 0x00001;
