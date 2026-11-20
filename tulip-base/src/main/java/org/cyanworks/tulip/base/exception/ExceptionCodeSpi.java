@@ -7,12 +7,12 @@ package org.cyanworks.tulip.base.exception;
 ///
 /// @see TulipException
 /// @since 1.0
-public interface ExceptionCode {
+public interface ExceptionCodeSpi {
     /// Module specific exception code.
     ///
     /// @return Exception code.
     /// @since 1.0
-    byte getCode();
+    int getCode();
 
     /// Generic human-readable message related to the exception code.
     ///

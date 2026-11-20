@@ -1,26 +1,27 @@
 package org.cyanworks.tulip.impl.linux.exception;
 
-import org.cyanworks.tulip.base.exception.ExceptionCode;
+import org.cyanworks.tulip.base.exception.ExceptionCodeSpi;
+import org.cyanworks.tulip.base.exception.TulipException;
 
 /// Tulip Linux implementation specific exception codes.
 ///
-/// @see LinuxImplException
-/// @see ExceptionCode
+/// @see TulipException
+/// @see ExceptionCodeSpi
 /// @since 1.0
-public enum LinuxImplExceptionCode implements ExceptionCode {
+public enum ExceptionCode implements ExceptionCodeSpi {
     ;
 
-    final byte code;
+    final int code;
     final String message;
 
-    LinuxImplExceptionCode(final byte code,
-                           final String message) {
+    ExceptionCode(final int code,
+                  final String message) {
         this.code = code;
         this.message = message;
     }
 
     @Override
-    public byte getCode() {
+    public int getCode() {
         return code;
     }
 
