@@ -56,8 +56,17 @@ public final class Func {
         return glibcMetadata("gnu_get_libc_release");
     }
 
-    private static void TC_IOCTL(final long op,
-                                 final StructLayout termios2) throws TulipException {
+    /// Get the current serial port settings.
+    ///
+    /// @param arena    Initialized arena for native calls.
+    /// @param termios2 Allocated `termios2` structure (value return arg).
+    /// @throws TulipException Symbol lookup/downcall handler/native return
+    public static void TCGETS2(final Arena arena,
+                               final MemorySegment termios2) throws TulipException {
+        if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
+        if (termios2 == null) throw new TulipException(ExceptionCode.NULL_ARG, "termios2");
+
+        final long op = 0x802c542aL;
         final MemorySegment ms = stdlib.find("ioctl")
                 .orElseThrow(() -> new TulipException(ExceptionCode.NO_IOCTL));
         final FunctionDescriptor fd = FunctionDescriptor.of(ValueLayout.JAVA_INT,
@@ -66,17 +75,17 @@ public final class Func {
         final MethodHandle mh = linker.downcallHandle(ms, fd,
                 Linker.Option.firstVariadicArg(2),
                 Linker.Option.captureCallState("errno"));
-        try (final Arena arena = Arena.ofConfined()) {
-            final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
-            final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, op);
-            final MemorySegment termios2Struct = arena.allocate(termios2);
-            final MemorySegment errStruct = arena.allocate(errStructLayout);
 
-            final VarHandle errStructHandler = errStructLayout.varHandle(
-                    MemoryLayout.PathElement.groupElement("errno"));
-            errStructHandler.set(errStruct, 0L, 0);
+        final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
+        final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, op);
 
-            final int ret = (int) mh.invokeExact(stdin, opcode, termios2Struct);
+        final MemorySegment errStruct = arena.allocate(errStructLayout);
+        final VarHandle errStructHandler = errStructLayout.varHandle(
+                MemoryLayout.PathElement.groupElement("errno"));
+        errStructHandler.set(errStruct, 0L, 0);
+
+        try {
+            final int ret = (int) mh.invokeExact(stdin, opcode, termios2);
             if (ret == -1) {
                 final int errno = (int) errStructHandler.get(errStruct, 0L);
                 throw new TulipException(ExceptionCode.NATIVE_ERR, "errno=" + errno);
@@ -86,28 +95,135 @@ public final class Func {
         }
     }
 
-    /// Get the current serial port settings.
+    /// Set the current serial port settings.
     ///
-    /// @param termios2 (value return argument)
-    /// @throws TulipException
-    public static void TCGETS2(final StructLayout termios2) throws TulipException {
-        TC_IOCTL(0x802c542aL, termios2);
+    /// @param arena    Initialized arena for native calls.
+    /// @param termios2 Allocated `termios2` structure with changed values.
+    /// @throws TulipException Symbol lookup/downcall handler/native return
+    public static void TCSETS2(final Arena arena,
+                               final MemorySegment termios2) throws TulipException {
+        if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
+        if (termios2 == null) throw new TulipException(ExceptionCode.NULL_ARG, "termios2");
+
+        final long op = 0x402c542bL;
+        final MemorySegment ms = stdlib.find("ioctl")
+                .orElseThrow(() -> new TulipException(ExceptionCode.NO_IOCTL));
+        final FunctionDescriptor fd = FunctionDescriptor.of(ValueLayout.JAVA_INT,
+                ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, Struct.TERMIOS2);
+        final StructLayout errStructLayout = Linker.Option.captureStateLayout();
+        final MethodHandle mh = linker.downcallHandle(ms, fd,
+                Linker.Option.firstVariadicArg(2),
+                Linker.Option.captureCallState("errno"));
+
+        final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
+        final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, op);
+
+        final MemorySegment errStruct = arena.allocate(errStructLayout);
+        final VarHandle errStructHandler = errStructLayout.varHandle(
+                MemoryLayout.PathElement.groupElement("errno"));
+        errStructHandler.set(errStruct, 0L, 0);
+
+        try {
+            final int ret = (int) mh.invokeExact(stdin, opcode, termios2);
+            if (ret == -1) {
+                final int errno = (int) errStructHandler.get(errStruct, 0L);
+                throw new TulipException(ExceptionCode.NATIVE_ERR, "errno=" + errno);
+            }
+        } catch (final Throwable e) {
+            throw new TulipException(ExceptionCode.DOWNCALL, e);
+        }
     }
 
-    public static void TCSETS2(final StructLayout termios2) throws TulipException {
-        TC_IOCTL(0x402c542bL, termios2);
+    /// Allow the output buffer to drain, and set the current serial port settings.
+    ///
+    /// @param arena    Initialized arena for native calls.
+    /// @param termios2 Allocated `termios2` structure with changed values.
+    /// @throws TulipException Symbol lookup/downcall handler/native return
+    public static void TCSETSW2(final Arena arena,
+                                final MemorySegment termios2) throws TulipException {
+        if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
+        if (termios2 == null) throw new TulipException(ExceptionCode.NULL_ARG, "termios2");
+
+        final long op = 0x402c542cL;
+        final MemorySegment ms = stdlib.find("ioctl")
+                .orElseThrow(() -> new TulipException(ExceptionCode.NO_IOCTL));
+        final FunctionDescriptor fd = FunctionDescriptor.of(ValueLayout.JAVA_INT,
+                ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, Struct.TERMIOS2);
+        final StructLayout errStructLayout = Linker.Option.captureStateLayout();
+        final MethodHandle mh = linker.downcallHandle(ms, fd,
+                Linker.Option.firstVariadicArg(2),
+                Linker.Option.captureCallState("errno"));
+
+        final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
+        final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, op);
+
+        final MemorySegment errStruct = arena.allocate(errStructLayout);
+        final VarHandle errStructHandler = errStructLayout.varHandle(
+                MemoryLayout.PathElement.groupElement("errno"));
+        errStructHandler.set(errStruct, 0L, 0);
+
+        try {
+            final int ret = (int) mh.invokeExact(stdin, opcode, termios2);
+            if (ret == -1) {
+                final int errno = (int) errStructHandler.get(errStruct, 0L);
+                throw new TulipException(ExceptionCode.NATIVE_ERR, "errno=" + errno);
+            }
+        } catch (final Throwable e) {
+            throw new TulipException(ExceptionCode.DOWNCALL, e);
+        }
     }
 
-    public static void TCSETSW2(final StructLayout termios2) throws TulipException {
-        TC_IOCTL(0x402c542cL, termios2);
+    /// Allow the output buffer to drain, discard pending input, and set the current serial port
+    /// settings.
+    ///
+    /// @param arena    Initialized arena for native calls.
+    /// @param termios2 Allocated `termios2` structure with changed values.
+    /// @throws TulipException Symbol lookup/downcall handler/native return
+    public static void TCSETSF2(final Arena arena,
+                                final MemorySegment termios2) throws TulipException {
+        if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
+        if (termios2 == null) throw new TulipException(ExceptionCode.NULL_ARG, "termios2");
+
+        final long op = 0x402c542dL;
+        final MemorySegment ms = stdlib.find("ioctl")
+                .orElseThrow(() -> new TulipException(ExceptionCode.NO_IOCTL));
+        final FunctionDescriptor fd = FunctionDescriptor.of(ValueLayout.JAVA_INT,
+                ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, Struct.TERMIOS2);
+        final StructLayout errStructLayout = Linker.Option.captureStateLayout();
+        final MethodHandle mh = linker.downcallHandle(ms, fd,
+                Linker.Option.firstVariadicArg(2),
+                Linker.Option.captureCallState("errno"));
+
+        final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
+        final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, op);
+
+        final MemorySegment errStruct = arena.allocate(errStructLayout);
+        final VarHandle errStructHandler = errStructLayout.varHandle(
+                MemoryLayout.PathElement.groupElement("errno"));
+        errStructHandler.set(errStruct, 0L, 0);
+
+        try {
+            final int ret = (int) mh.invokeExact(stdin, opcode, termios2);
+            if (ret == -1) {
+                final int errno = (int) errStructHandler.get(errStruct, 0L);
+                throw new TulipException(ExceptionCode.NATIVE_ERR, "errno=" + errno);
+            }
+        } catch (final Throwable e) {
+            throw new TulipException(ExceptionCode.DOWNCALL, e);
+        }
     }
 
-    public static void TCSETSF2(final StructLayout termios2) throws TulipException {
-        TC_IOCTL(0x402c542dL, termios2);
-    }
+    /// Get window size.
+    ///
+    /// @param arena   Initialized arena for native calls.
+    /// @param winsize Allocated `winsize` structure (value return arg).
+    /// @throws TulipException Symbol lookup/downcall handler/native return
+    public static void TIOCGWINSZ(final Arena arena,
+                                  final MemorySegment winsize) throws TulipException {
+        if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
+        if (winsize == null) throw new TulipException(ExceptionCode.NULL_ARG, "winsize");
 
-    private static void WINSZ_IOCTL(final long op,
-                                    final StructLayout winsize) throws TulipException {
+        final long op = 0x5413L;
         final MemorySegment ms = stdlib.find("ioctl")
                 .orElseThrow(() -> new TulipException(ExceptionCode.NO_IOCTL));
         final FunctionDescriptor fd = FunctionDescriptor.of(ValueLayout.JAVA_INT,
@@ -116,17 +232,17 @@ public final class Func {
         final MethodHandle mh = linker.downcallHandle(ms, fd,
                 Linker.Option.firstVariadicArg(2),
                 Linker.Option.captureCallState("errno"));
-        try (final Arena arena = Arena.ofConfined()) {
-            final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
-            final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, op);
-            final MemorySegment winsizeStruct = arena.allocate(winsize);
-            final MemorySegment errStruct = arena.allocate(errStructLayout);
 
-            final VarHandle errStructHandler = errStructLayout.varHandle(
-                    MemoryLayout.PathElement.groupElement("errno"));
-            errStructHandler.set(errStruct, 0L, 0);
+        final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
+        final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, op);
 
-            final int ret = (int) mh.invokeExact(stdin, opcode, winsizeStruct);
+        final MemorySegment errStruct = arena.allocate(errStructLayout);
+        final VarHandle errStructHandler = errStructLayout.varHandle(
+                MemoryLayout.PathElement.groupElement("errno"));
+        errStructHandler.set(errStruct, 0L, 0);
+
+        try {
+            final int ret = (int) mh.invokeExact(stdin, opcode, winsize);
             if (ret == -1) {
                 final int errno = (int) errStructHandler.get(errStruct, 0L);
                 throw new TulipException(ExceptionCode.NATIVE_ERR, "errno=" + errno);
@@ -136,15 +252,60 @@ public final class Func {
         }
     }
 
-    public static void TIOCGWINSZ(final StructLayout winsize) throws TulipException {
-        WINSZ_IOCTL(0x5413, winsize);
+    /// Set window size.
+    ///
+    /// @param arena   Initialized arena for native calls.
+    /// @param winsize Allocated `winsize` structure with changed values.
+    /// @throws TulipException Symbol lookup/downcall handler/native return
+    public static void TIOCSWINSZ(final Arena arena,
+                                  final MemorySegment winsize) throws TulipException {
+        if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
+        if (winsize == null) throw new TulipException(ExceptionCode.NULL_ARG, "winsize");
+
+        final long op = 0x5414L;
+        final MemorySegment ms = stdlib.find("ioctl")
+                .orElseThrow(() -> new TulipException(ExceptionCode.NO_IOCTL));
+        final FunctionDescriptor fd = FunctionDescriptor.of(ValueLayout.JAVA_INT,
+                ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, Struct.WINSIZE);
+        final StructLayout errStructLayout = Linker.Option.captureStateLayout();
+        final MethodHandle mh = linker.downcallHandle(ms, fd,
+                Linker.Option.firstVariadicArg(2),
+                Linker.Option.captureCallState("errno"));
+
+        final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
+        final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, op);
+
+        final MemorySegment errStruct = arena.allocate(errStructLayout);
+        final VarHandle errStructHandler = errStructLayout.varHandle(
+                MemoryLayout.PathElement.groupElement("errno"));
+        errStructHandler.set(errStruct, 0L, 0);
+
+        try {
+            final int ret = (int) mh.invokeExact(stdin, opcode, winsize);
+            if (ret == -1) {
+                final int errno = (int) errStructHandler.get(errStruct, 0L);
+                throw new TulipException(ExceptionCode.NATIVE_ERR, "errno=" + errno);
+            }
+        } catch (final Throwable e) {
+            throw new TulipException(ExceptionCode.DOWNCALL, e);
+        }
     }
 
-    public static void TIOCSWINSZ(final StructLayout winsize) throws TulipException {
-        WINSZ_IOCTL(0x5414, winsize);
-    }
+    /// Discard pending data.
+    /// |Argument|Description|
+    /// |---|---|
+    /// |TCIFLUSH|flushes data received but not read.|
+    /// |TCOFLUSH|flushes data written but not transmitted.|
+    /// |TCIOFLUSH|flushes both data received but not read, and data written but not transmitted.|
+    ///
+    /// @param arena Initialized arena for native calls.
+    /// @param arg   Calculated arguments value.
+    /// @throws TulipException Symbol lookup/downcall handler/native return
+    public static void TCFLSH(final Arena arena,
+                              final int arg) throws TulipException {
+        if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
 
-    public static void TCFLSH(final int arg) throws TulipException {
+        final long op = 0x540BL;
         final MemorySegment ms = stdlib.find("ioctl")
                 .orElseThrow(() -> new TulipException(ExceptionCode.NO_IOCTL));
         final FunctionDescriptor fd = FunctionDescriptor.of(ValueLayout.JAVA_INT,
@@ -153,16 +314,17 @@ public final class Func {
         final MethodHandle mh = linker.downcallHandle(ms, fd,
                 Linker.Option.firstVariadicArg(2),
                 Linker.Option.captureCallState("errno"));
-        try (final Arena arena = Arena.ofConfined()) {
-            final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
-            final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, 0x540B);
-            final MemorySegment tcflshArg = arena.allocateFrom(ValueLayout.JAVA_INT, arg);
-            final MemorySegment errStruct = arena.allocate(errStructLayout);
 
-            final VarHandle errStructHandler = errStructLayout.varHandle(
-                    MemoryLayout.PathElement.groupElement("errno"));
-            errStructHandler.set(errStruct, 0L, 0);
+        final MemorySegment stdin = arena.allocateFrom(ValueLayout.JAVA_INT, 0);
+        final MemorySegment opcode = arena.allocateFrom(ValueLayout.JAVA_LONG, op);
+        final MemorySegment tcflshArg = arena.allocateFrom(ValueLayout.JAVA_INT, arg);
 
+        final MemorySegment errStruct = arena.allocate(errStructLayout);
+        final VarHandle errStructHandler = errStructLayout.varHandle(
+                MemoryLayout.PathElement.groupElement("errno"));
+        errStructHandler.set(errStruct, 0L, 0);
+
+        try {
             final int ret = (int) mh.invokeExact(stdin, opcode, tcflshArg);
             if (ret == -1) {
                 final int errno = (int) errStructHandler.get(errStruct, 0L);
