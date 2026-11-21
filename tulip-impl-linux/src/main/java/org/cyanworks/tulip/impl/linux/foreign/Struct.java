@@ -5,7 +5,7 @@ import java.lang.foreign.StructLayout;
 import java.lang.foreign.ValueLayout;
 
 /// Implements C structures for Tulip Linux implementation. The code given here are only for
-/// generic-linux implementations that supports `termios2` structure. For more info, see
+/// default generic Linux implementations that supports `termios2` structure. For more info, see
 /// `asm-generic/termios.h` (for `winsize` struct) and `asm-generic/termbits.h` (for `termios2`
 /// struct) (Linux UAPI).
 ///

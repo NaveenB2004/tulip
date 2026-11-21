@@ -9,7 +9,10 @@ import org.cyanworks.tulip.base.exception.TulipException;
 /// @see ExceptionCodeSpi
 /// @since 1.0
 public enum ExceptionCode implements ExceptionCodeSpi {
-    ;
+    NO_GLIBC(0x01, "glibc version/release symbol lookup failure"),
+    NO_IOCTL(0x02, "ioctl symbol lookup failure"),
+    DOWNCALL(0x03, "ffma downcall handler exception"),
+    NATIVE_ERR(0x04, "native call returned error");
 
     final int code;
     final String message;

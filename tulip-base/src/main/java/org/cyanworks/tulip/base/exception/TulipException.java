@@ -5,7 +5,7 @@ package org.cyanworks.tulip.base.exception;
 ///
 /// @see ExceptionCodeSpi
 /// @since 1.0
-public class TulipException extends Exception {
+public final class TulipException extends Exception {
     private final ExceptionCodeSpi exceptionCode;
 
     /// Construct exception with exception code.
