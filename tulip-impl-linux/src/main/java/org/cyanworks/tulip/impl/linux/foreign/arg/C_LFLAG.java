@@ -1,5 +1,14 @@
 package org.cyanworks.tulip.impl.linux.foreign.arg;
 
+import org.cyanworks.tulip.impl.linux.foreign.Struct;
+
+/// `c_lflag` bitmasks required for `termios2` structure. The bitmasks defined here are defaults for
+/// generic Linux implementation (`asm-generic/termbits.h` & `asm-generic/termbits-common.h`).
+///
+/// > For more information, use `man 3 termios` & review relevant headers.
+///
+/// @see Struct#TERMIOS2
+/// @since 1.0
 public final class C_LFLAG {
     public static final int ISIG = 0x00001;
     public static final int ICANON = 0x00002;

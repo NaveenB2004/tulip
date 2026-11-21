@@ -1,5 +1,14 @@
 package org.cyanworks.tulip.impl.linux.foreign.arg;
 
+import org.cyanworks.tulip.impl.linux.foreign.Struct;
+
+/// `c_cc` characters required for `termios2` structure. The bitmasks defined here are defaults for
+/// generic Linux implementation (`asm-generic/termbits.h` & `asm-generic/termbits-common.h`).
+///
+/// > For more information, use `man 3 termios` & review relevant headers.
+///
+/// @see Struct#TERMIOS2
+/// @since 1.0
 public final class C_CC {
     public static final int VINTR = 0;
     public static final int VQUIT = 1;

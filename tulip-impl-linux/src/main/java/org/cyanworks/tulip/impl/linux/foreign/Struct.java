@@ -1,5 +1,10 @@
 package org.cyanworks.tulip.impl.linux.foreign;
 
+import org.cyanworks.tulip.impl.linux.foreign.arg.C_CC;
+import org.cyanworks.tulip.impl.linux.foreign.arg.C_CFLAG;
+import org.cyanworks.tulip.impl.linux.foreign.arg.C_IFLAG;
+import org.cyanworks.tulip.impl.linux.foreign.arg.C_OFLAG;
+
 import java.lang.foreign.MemoryLayout;
 import java.lang.foreign.StructLayout;
 import java.lang.foreign.ValueLayout;
@@ -37,6 +42,10 @@ public final class Struct {
     /// |c_ispeed   |input speed        |
     /// |c_ospeed   |output speed       |
     ///
+    /// @see C_IFLAG
+    /// @see C_OFLAG
+    /// @see C_CFLAG
+    /// @see C_CC
     /// @since 1.0
     public static final StructLayout TERMIOS2 = MemoryLayout.structLayout(
             ValueLayout.JAVA_INT.withName("c_iflag"),

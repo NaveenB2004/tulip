@@ -2,7 +2,7 @@ package org.cyanworks.tulip.impl.linux.foreign;
 
 import org.cyanworks.tulip.base.exception.TulipException;
 import org.cyanworks.tulip.impl.linux.exception.ExceptionCode;
-import org.cyanworks.tulip.impl.linux.foreign.arg.TCFLSH_OP;
+import org.cyanworks.tulip.impl.linux.foreign.arg.TCFLSHARG;
 
 import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
@@ -38,6 +38,7 @@ public final class Func {
     }
 
     /// Get `glibc` version string.
+    ///
     /// > For more info, use `man gnu_get_libc_version`.
     ///
     /// @return A string that identifies the glibc version available on the system.
@@ -49,6 +50,7 @@ public final class Func {
     }
 
     /// Get `glibc` release string.
+    ///
     /// > For more info, use `man gnu_get_libc_release`.
     ///
     /// @return A string indicating the release status of the glibc version available on the system.
@@ -61,6 +63,7 @@ public final class Func {
     }
 
     /// Get the current serial port settings.
+    ///
     /// > For more info, use `man TCGETS2`.
     ///
     /// @param arena    Initialized arena for native calls.
@@ -102,6 +105,7 @@ public final class Func {
     }
 
     /// Set the current serial port settings.
+    ///
     /// > For more info, use `man TCSETS2`.
     ///
     /// @param arena    Initialized arena for native calls.
@@ -143,6 +147,7 @@ public final class Func {
     }
 
     /// Allow the output buffer to drain, and set the current serial port settings.
+    ///
     /// > For more info, use `man TCSETSW2`.
     ///
     /// @param arena    Initialized arena for native calls.
@@ -185,6 +190,7 @@ public final class Func {
 
     /// Allow the output buffer to drain, discard pending input, and set the current serial port
     /// settings.
+    ///
     /// > For more info, use `man TCSETSF2`.
     ///
     /// @param arena    Initialized arena for native calls.
@@ -226,6 +232,7 @@ public final class Func {
     }
 
     /// Get window size.
+    ///
     /// > For more info, use `man TIOCGWINSZ`.
     ///
     /// @param arena   Initialized arena for native calls.
@@ -267,6 +274,7 @@ public final class Func {
     }
 
     /// Set window size.
+    ///
     /// > For more info, use `man TIOCSWINSZ`.
     ///
     /// @param arena   Initialized arena for native calls.
@@ -313,12 +321,13 @@ public final class Func {
     /// |TCIFLUSH|flushes data received but not read.|
     /// |TCOFLUSH|flushes data written but not transmitted.|
     /// |TCIOFLUSH|flushes both data received but not read, and data written but not transmitted.|
+    ///
     /// > For more info, use `man TCFLSH`.
     ///
     /// @param arena Initialized arena for native calls.
     /// @param arg   Calculated arguments value.
     /// @throws TulipException Symbol lookup/downcall handler/native return
-    /// @see TCFLSH_OP
+    /// @see TCFLSHARG
     /// @since 1.0
     public static void TCFLSH(final Arena arena,
                               final int arg) throws TulipException {

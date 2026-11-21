@@ -1,8 +1,17 @@
 package org.cyanworks.tulip.impl.linux.foreign.arg;
 
+import org.cyanworks.tulip.impl.linux.foreign.Struct;
+
+/// `c_oflag` bitmasks required for `termios2` structure. The bitmasks defined here are defaults for
+/// generic Linux implementation (`asm-generic/termbits.h` & `asm-generic/termbits-common.h`).
+///
+/// > For more information, use `man 3 termios` & review relevant headers.
+///
+/// @see Struct#TERMIOS2
+/// @since 1.0
 public final class C_OFLAG {
     // asm-generic/termbits-common.h
-    public static final int OPOST = 0x01;            /* Perform output processing */
+    public static final int OPOST = 0x01;
     public static final int OCRNL = 0x08;
     public static final int ONOCR = 0x10;
     public static final int ONLRET = 0x20;

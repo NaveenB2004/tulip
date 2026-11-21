@@ -1,5 +1,14 @@
 package org.cyanworks.tulip.impl.linux.foreign.arg;
 
+import org.cyanworks.tulip.impl.linux.foreign.Struct;
+
+/// `c_cflag` bitmasks required for `termios2` structure. The bitmasks defined here are defaults for
+/// generic Linux implementation (`asm-generic/termbits.h` & `asm-generic/termbits-common.h`).
+///
+/// > For more information, use `man 3 termios` & review relevant headers.
+///
+/// @see Struct#TERMIOS2
+/// @since 1.0
 public final class C_CFLAG {
     // asm-generic/termbits-common.h
     public static final int B0 = 0x00000000;    /* hang up */
@@ -20,12 +29,6 @@ public final class C_CFLAG {
     public static final int B38400 = 0x0000000f;
     public static final int EXTA = B19200;
     public static final int EXTB = B38400;
-
-    public static final int ADDRB = 0x20000000;    /* address bit */
-    public static final int CMSPAR = 0x40000000;    /* mark or space (stick) parity */
-    public static final int CRTSCTS = 0x80000000;    /* flow control */
-
-    public static final int IBSHIFT = 16;        /* Shift from CBAUD to CIBAUD */
 
     // asm-generic/termbits.h
     public static final int CBAUD = 0x0000100f;
@@ -57,5 +60,4 @@ public final class C_CFLAG {
     public static final int B3000000 = 0x0000100d;
     public static final int B3500000 = 0x0000100e;
     public static final int B4000000 = 0x0000100f;
-    public static final int CIBAUD = 0x100f0000;    /* input baud rate */
 }
