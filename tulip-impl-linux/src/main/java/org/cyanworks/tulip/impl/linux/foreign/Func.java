@@ -2,14 +2,15 @@ package org.cyanworks.tulip.impl.linux.foreign;
 
 import org.cyanworks.tulip.base.exception.TulipException;
 import org.cyanworks.tulip.impl.linux.exception.ExceptionCode;
+import org.cyanworks.tulip.impl.linux.foreign.arg.TCFLSH_OP;
 
 import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.VarHandle;
 
 /// Define native function calls for Tulip Linux implementation. These functions are using the
-/// `libc`'s `ioctl` and only supported for `glibc` function signatures mentioned below. For more
-/// info, use `man 2 ioctl`.
+/// `libc`'s `ioctl` and only supported for `glibc` function signatures mentioned below. `ioctl`
+/// function names reflect the original `op` argument names. For more info, use `man 2 ioctl`.
 ///
 /// ```
 /// int ioctl(int fd, unsigned long op, ...);
@@ -37,6 +38,7 @@ public final class Func {
     }
 
     /// Get `glibc` version string.
+    /// > For more info, use `man gnu_get_libc_version`.
     ///
     /// @return A string that identifies the glibc version available on the system.
     /// @throws TulipException If system doesn't have `libc` implementation of `glibc` or else an
@@ -47,20 +49,24 @@ public final class Func {
     }
 
     /// Get `glibc` release string.
+    /// > For more info, use `man gnu_get_libc_release`.
     ///
     /// @return A string indicating the release status of the glibc version available on the system.
     /// This will be a string such as stable.
     /// @throws TulipException If system doesn't have `libc` implementation of `glibc` or else an
     /// FFMA downcall error.
+    /// @since 1.0
     public static String glibcRelease() throws TulipException {
         return glibcMetadata("gnu_get_libc_release");
     }
 
     /// Get the current serial port settings.
+    /// > For more info, use `man TCGETS2`.
     ///
     /// @param arena    Initialized arena for native calls.
     /// @param termios2 Allocated `termios2` structure (value return arg).
     /// @throws TulipException Symbol lookup/downcall handler/native return
+    /// @since 1.0
     public static void TCGETS2(final Arena arena,
                                final MemorySegment termios2) throws TulipException {
         if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
@@ -96,10 +102,12 @@ public final class Func {
     }
 
     /// Set the current serial port settings.
+    /// > For more info, use `man TCSETS2`.
     ///
     /// @param arena    Initialized arena for native calls.
     /// @param termios2 Allocated `termios2` structure with changed values.
     /// @throws TulipException Symbol lookup/downcall handler/native return
+    /// @since 1.0
     public static void TCSETS2(final Arena arena,
                                final MemorySegment termios2) throws TulipException {
         if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
@@ -135,10 +143,12 @@ public final class Func {
     }
 
     /// Allow the output buffer to drain, and set the current serial port settings.
+    /// > For more info, use `man TCSETSW2`.
     ///
     /// @param arena    Initialized arena for native calls.
     /// @param termios2 Allocated `termios2` structure with changed values.
     /// @throws TulipException Symbol lookup/downcall handler/native return
+    /// @since 1.0
     public static void TCSETSW2(final Arena arena,
                                 final MemorySegment termios2) throws TulipException {
         if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
@@ -175,10 +185,12 @@ public final class Func {
 
     /// Allow the output buffer to drain, discard pending input, and set the current serial port
     /// settings.
+    /// > For more info, use `man TCSETSF2`.
     ///
     /// @param arena    Initialized arena for native calls.
     /// @param termios2 Allocated `termios2` structure with changed values.
     /// @throws TulipException Symbol lookup/downcall handler/native return
+    /// @since 1.0
     public static void TCSETSF2(final Arena arena,
                                 final MemorySegment termios2) throws TulipException {
         if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
@@ -214,10 +226,12 @@ public final class Func {
     }
 
     /// Get window size.
+    /// > For more info, use `man TIOCGWINSZ`.
     ///
     /// @param arena   Initialized arena for native calls.
     /// @param winsize Allocated `winsize` structure (value return arg).
     /// @throws TulipException Symbol lookup/downcall handler/native return
+    /// @since 1.0
     public static void TIOCGWINSZ(final Arena arena,
                                   final MemorySegment winsize) throws TulipException {
         if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
@@ -253,10 +267,12 @@ public final class Func {
     }
 
     /// Set window size.
+    /// > For more info, use `man TIOCSWINSZ`.
     ///
     /// @param arena   Initialized arena for native calls.
     /// @param winsize Allocated `winsize` structure with changed values.
     /// @throws TulipException Symbol lookup/downcall handler/native return
+    /// @since 1.0
     public static void TIOCSWINSZ(final Arena arena,
                                   final MemorySegment winsize) throws TulipException {
         if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
@@ -297,10 +313,13 @@ public final class Func {
     /// |TCIFLUSH|flushes data received but not read.|
     /// |TCOFLUSH|flushes data written but not transmitted.|
     /// |TCIOFLUSH|flushes both data received but not read, and data written but not transmitted.|
+    /// > For more info, use `man TCFLSH`.
     ///
     /// @param arena Initialized arena for native calls.
     /// @param arg   Calculated arguments value.
     /// @throws TulipException Symbol lookup/downcall handler/native return
+    /// @see TCFLSH_OP
+    /// @since 1.0
     public static void TCFLSH(final Arena arena,
                               final int arg) throws TulipException {
         if (arena == null) throw new TulipException(ExceptionCode.NULL_ARG, "arena");
