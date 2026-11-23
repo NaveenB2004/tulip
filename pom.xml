@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+         child.project.url.inherit.append.path="false">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.cyanworks</groupId>
@@ -59,6 +60,7 @@
         <tulip.version>1.0.0-SNAPSHOT</tulip.version>
         <tulip-base.version>1.0.0-SNAPSHOT</tulip-base.version>
         <tulip-spi.version>1.0.0-SNAPSHOT</tulip-spi.version>
+        <tulip-posix-base.version>1.0.0-SNAPSHOT</tulip-posix-base.version>
         <tulip-impl-linux.version>1.0.0-SNAPSHOT</tulip-impl-linux.version>
 
         <!-- dependency versions -->
@@ -80,6 +82,7 @@
         <module>tulip</module>
         <module>tulip-base</module>
         <module>tulip-spi</module>
+        <module>tulip-posix-base</module>
         <module>tulip-impl-linux</module>
     </modules>
 

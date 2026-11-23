@@ -36,6 +36,11 @@
         <dependencies>
             <dependency>
                 <groupId>org.cyanworks</groupId>
+                <artifactId>tulip-posix-base</artifactId>
+                <version>${tulip-posix-base.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.cyanworks</groupId>
                 <artifactId>tulip-impl-linux</artifactId>
                 <version>${tulip-impl-linux.version}</version>
             </dependency>
@@ -54,6 +59,10 @@
             <dependencies>
                 <dependency>
                     <groupId>org.cyanworks</groupId>
+                    <artifactId>tulip-posix-base</artifactId>
+                </dependency>
+                <dependency>
+                    <groupId>org.cyanworks</groupId>
                     <artifactId>tulip-impl-linux</artifactId>
                 </dependency>
             </dependencies>
@@ -69,6 +78,10 @@
             <dependencies>
                 <dependency>
                     <groupId>org.cyanworks</groupId>
+                    <artifactId>tulip-posix-base</artifactId>
+                </dependency>
+                <dependency>
+                    <groupId>org.cyanworks</groupId>
                     <artifactId>tulip-impl-linux</artifactId>
                 </dependency>
             </dependencies>
@@ -81,6 +94,10 @@
                 </os>
             </activation>
             <dependencies>
+                <dependency>
+                    <groupId>org.cyanworks</groupId>
+                    <artifactId>tulip-posix-base</artifactId>
+                </dependency>
                 <dependency>
                     <groupId>org.cyanworks</groupId>
                     <artifactId>tulip-impl-linux</artifactId>
