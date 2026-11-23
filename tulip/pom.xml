@@ -36,13 +36,8 @@
         <dependencies>
             <dependency>
                 <groupId>org.cyanworks</groupId>
-                <artifactId>tulip-posix-base</artifactId>
-                <version>${tulip-posix-base.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.cyanworks</groupId>
-                <artifactId>tulip-impl-linux</artifactId>
-                <version>${tulip-impl-linux.version}</version>
+                <artifactId>tulip-posix-linux</artifactId>
+                <version>${tulip-posix-linux.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -59,11 +54,7 @@
             <dependencies>
                 <dependency>
                     <groupId>org.cyanworks</groupId>
-                    <artifactId>tulip-posix-base</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>org.cyanworks</groupId>
-                    <artifactId>tulip-impl-linux</artifactId>
+                    <artifactId>tulip-posix-linux</artifactId>
                 </dependency>
             </dependencies>
         </profile>
@@ -78,11 +69,7 @@
             <dependencies>
                 <dependency>
                     <groupId>org.cyanworks</groupId>
-                    <artifactId>tulip-posix-base</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>org.cyanworks</groupId>
-                    <artifactId>tulip-impl-linux</artifactId>
+                    <artifactId>tulip-posix-linux</artifactId>
                 </dependency>
             </dependencies>
         </profile>
@@ -96,11 +83,7 @@
             <dependencies>
                 <dependency>
                     <groupId>org.cyanworks</groupId>
-                    <artifactId>tulip-posix-base</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>org.cyanworks</groupId>
-                    <artifactId>tulip-impl-linux</artifactId>
+                    <artifactId>tulip-posix-linux</artifactId>
                 </dependency>
             </dependencies>
         </profile>

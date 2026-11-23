@@ -60,8 +60,8 @@
         <tulip.version>1.0.0-SNAPSHOT</tulip.version>
         <tulip-base.version>1.0.0-SNAPSHOT</tulip-base.version>
         <tulip-spi.version>1.0.0-SNAPSHOT</tulip-spi.version>
-        <tulip-posix-base.version>1.0.0-SNAPSHOT</tulip-posix-base.version>
-        <tulip-impl-linux.version>1.0.0-SNAPSHOT</tulip-impl-linux.version>
+        <tulip-posix.version>1.0.0-SNAPSHOT</tulip-posix.version>
+        <tulip-posix-linux.version>1.0.0-SNAPSHOT</tulip-posix-linux.version>
 
         <!-- dependency versions -->
         <slf4j-api.version>2.0.20</slf4j-api.version>
@@ -82,8 +82,8 @@
         <module>tulip</module>
         <module>tulip-base</module>
         <module>tulip-spi</module>
-        <module>tulip-posix-base</module>
-        <module>tulip-impl-linux</module>
+        <module>tulip-posix</module>
+        <module>tulip-posix-linux</module>
     </modules>
 
     <dependencies>

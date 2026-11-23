@@ -10,9 +10,9 @@
         <version>1.0.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>tulip-posix-base</artifactId>
+    <artifactId>tulip-posix</artifactId>
     <packaging>jar</packaging>
-    <version>${tulip-posix-base.version}</version>
+    <version>${tulip-posix.version}</version>
 
     <name>Tulip POSIX SPI</name>
     <description>
@@ -22,8 +22,8 @@
     <dependencies>
         <dependency>
             <groupId>org.cyanworks</groupId>
-            <artifactId>tulip-base</artifactId>
-            <version>${tulip-base.version}</version>
+            <artifactId>tulip-spi</artifactId>
+            <version>${tulip-spi.version}</version>
         </dependency>
     </dependencies>
 </project>
