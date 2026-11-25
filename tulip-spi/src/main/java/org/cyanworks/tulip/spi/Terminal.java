@@ -1,7 +1,13 @@
 package org.cyanworks.tulip.spi;
 
 public interface Terminal {
-    void enterRawMode();
+    void loadTerminal();
 
-    void exitRawMode();
+    void loadStaticTerminal();
+
+    void loadDynamicTerminal();
+
+    boolean enterCanonicalMode();
+
+    boolean enterNonCanonicalMode();
 }
