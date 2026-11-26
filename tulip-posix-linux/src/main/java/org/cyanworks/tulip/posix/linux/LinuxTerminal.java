@@ -7,7 +7,7 @@ import org.cyanworks.tulip.spi.signal.SignalHandler;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-public class LinuxTerminal implements Terminal {
+public final class LinuxTerminal implements Terminal {
     public LinuxTerminal() {
     }
 

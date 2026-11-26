@@ -3,8 +3,16 @@ package org.cyanworks.tulip.posix.linux.foreign.structure;
 import org.cyanworks.tulip.base.exception.TulipException;
 import org.cyanworks.tulip.posix.structure.POSIX_TERMIOS;
 
-public final class TERMIOS extends POSIX_TERMIOS<Byte, Integer> {
+import java.lang.foreign.Arena;
+import java.lang.foreign.MemorySegment;
+
+public final class TERMIOS implements POSIX_TERMIOS<Byte, Integer> {
+    private final Arena arena;
+    private final MemorySegment memorySegment;
+
     public TERMIOS() {
+        this.arena = Arena.ofAuto();
+        this.memorySegment = null;
     }
 
     @Override
@@ -55,5 +63,10 @@ public final class TERMIOS extends POSIX_TERMIOS<Byte, Integer> {
     @Override
     public Byte[] c_cc() throws TulipException {
         return new Byte[0];
+    }
+
+    @Override
+    public MemorySegment getMemorySegment() {
+        return memorySegment;
     }
 }

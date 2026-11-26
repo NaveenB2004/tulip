@@ -1,32 +1,32 @@
 package org.cyanworks.tulip.posix.linux.foreign.function;
 
 import org.cyanworks.tulip.base.exception.TulipException;
-import org.cyanworks.tulip.posix.function.POSIX_TERMINAL;
+import org.cyanworks.tulip.posix.function.POSIX_Termios;
+import org.cyanworks.tulip.posix.structure.POSIX_TERMIOS;
+import org.cyanworks.tulip.posix.structure.POSIX_WINSIZE;
 
-import java.lang.foreign.MemorySegment;
-
-public final class TERMINAL extends POSIX_TERMINAL<Integer, Integer> {
-    public TERMINAL() {
+public final class Termios implements POSIX_Termios<Byte, Integer, Integer, Integer> {
+    public Termios() {
     }
 
     @Override
-    public Integer cfgetispeed(final MemorySegment termios_p) throws TulipException {
+    public Integer cfgetispeed(final POSIX_TERMIOS<Byte, Integer> termios_p) throws TulipException {
         return 0;
     }
 
     @Override
-    public Integer cfgetospeed(final MemorySegment termios_p) throws TulipException {
+    public Integer cfgetospeed(final POSIX_TERMIOS<Byte, Integer> termios_p) throws TulipException {
         return 0;
     }
 
     @Override
-    public int cfsetispeed(final MemorySegment termios_p,
+    public int cfsetispeed(final POSIX_TERMIOS<Byte, Integer> termios_p,
                            final Integer speed) throws TulipException {
         return 0;
     }
 
     @Override
-    public int cfsetospeed(final MemorySegment termios_p,
+    public int cfsetospeed(final POSIX_TERMIOS<Byte, Integer> termios_p,
                            final Integer speed) throws TulipException {
         return 0;
     }
@@ -50,7 +50,7 @@ public final class TERMINAL extends POSIX_TERMINAL<Integer, Integer> {
 
     @Override
     public int tcgetattr(final int fildes,
-                         final MemorySegment termios_p) throws TulipException {
+                         final POSIX_TERMIOS<Byte, Integer> termios_p) throws TulipException {
         return 0;
     }
 
@@ -61,7 +61,7 @@ public final class TERMINAL extends POSIX_TERMINAL<Integer, Integer> {
 
     @Override
     public int tcgetwinsize(final int fildes,
-                            final MemorySegment winsize_p) throws TulipException {
+                            final POSIX_WINSIZE winsize_p) throws TulipException {
         return 0;
     }
 
@@ -74,14 +74,13 @@ public final class TERMINAL extends POSIX_TERMINAL<Integer, Integer> {
     @Override
     public int tcsetattr(final int fildes,
                          final int optional_actions,
-                         final MemorySegment termios_p) throws TulipException {
+                         final POSIX_TERMIOS<Byte, Integer> termios_p) throws TulipException {
         return 0;
     }
 
     @Override
     public int tcsetwinsize(final int fildes,
-                            final MemorySegment winsize_p) throws TulipException {
+                            final POSIX_WINSIZE winsize_p) throws TulipException {
         return 0;
     }
-
 }
