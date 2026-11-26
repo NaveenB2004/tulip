@@ -22,6 +22,16 @@
     <dependencies>
         <dependency>
             <groupId>org.cyanworks</groupId>
+            <artifactId>tulip-base</artifactId>
+            <version>${tulip-base.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.cyanworks</groupId>
+            <artifactId>tulip-spi</artifactId>
+            <version>${tulip-spi.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.cyanworks</groupId>
             <artifactId>tulip-posix</artifactId>
             <version>${tulip-posix.version}</version>
         </dependency>

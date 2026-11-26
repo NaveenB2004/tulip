@@ -1,13 +1,23 @@
 package org.cyanworks.tulip.spi;
 
+import org.cyanworks.tulip.base.exception.TulipException;
+import org.cyanworks.tulip.spi.signal.SignalHandler;
+
+import java.io.InputStream;
+import java.io.OutputStream;
+
 public interface Terminal {
-    void loadTerminal();
+    boolean enterCanonicalMode() throws TulipException;
 
-    void loadStaticTerminal();
+    boolean enterNonCanonicalMode() throws TulipException;
 
-    void loadDynamicTerminal();
+    int getHeight() throws TulipException;
 
-    boolean enterCanonicalMode();
+    int getWidth() throws TulipException;
 
-    boolean enterNonCanonicalMode();
+    InputStream getInputStream() throws TulipException;
+
+    OutputStream getOutputStream() throws TulipException;
+
+    void regSignalHandler(SignalHandler signalHandler) throws TulipException;
 }

@@ -1,4 +1,4 @@
-package org.cyanworks.tulip.posix.foreign.value;
+package org.cyanworks.tulip.posix.value;
 
 /// The c_cflag field describes the hardware control of the terminal; not all values specified are
 /// required to be supported by the underlying hardware.

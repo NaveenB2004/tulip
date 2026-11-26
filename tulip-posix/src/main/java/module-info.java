@@ -1,6 +1,7 @@
 module org.cyanworks.tulip.posix {
-    requires transitive org.cyanworks.tulip.base;
-    requires transitive org.cyanworks.tulip.spi;
+    requires org.cyanworks.tulip.base;
 
-    exports org.cyanworks.tulip.posix;
+    exports org.cyanworks.tulip.posix.function;
+    exports org.cyanworks.tulip.posix.structure;
+    exports org.cyanworks.tulip.posix.value;
 }

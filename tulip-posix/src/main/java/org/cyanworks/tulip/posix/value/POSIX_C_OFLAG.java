@@ -1,4 +1,4 @@
-package org.cyanworks.tulip.posix.foreign.value;
+package org.cyanworks.tulip.posix.value;
 
 /// The c_oflag field specifies the system treatment of output.
 public abstract class POSIX_C_OFLAG<tcflag_t> {

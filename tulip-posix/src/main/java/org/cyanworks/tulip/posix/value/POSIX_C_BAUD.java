@@ -1,4 +1,4 @@
-package org.cyanworks.tulip.posix.foreign.value;
+package org.cyanworks.tulip.posix.value;
 
 public abstract class POSIX_C_BAUD<speed_t> {
     /// Hang up

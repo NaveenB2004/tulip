@@ -22,8 +22,8 @@
     <dependencies>
         <dependency>
             <groupId>org.cyanworks</groupId>
-            <artifactId>tulip-spi</artifactId>
-            <version>${tulip-spi.version}</version>
+            <artifactId>tulip-base</artifactId>
+            <version>${tulip-base.version}</version>
         </dependency>
     </dependencies>
 </project>

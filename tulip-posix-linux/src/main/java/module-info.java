@@ -1,7 +1,7 @@
 module org.cyanworks.tulip.impl.linux {
     requires org.cyanworks.tulip.base;
-    requires org.cyanworks.tulip.posix;
     requires org.cyanworks.tulip.spi;
+    requires org.cyanworks.tulip.posix;
 
     exports org.cyanworks.tulip.posix.linux;
 

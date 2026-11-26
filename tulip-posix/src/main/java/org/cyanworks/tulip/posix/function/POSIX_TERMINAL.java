@@ -1,8 +1,13 @@
-package org.cyanworks.tulip.posix.foreign.function;
+package org.cyanworks.tulip.posix.function;
+
+import org.cyanworks.tulip.base.exception.TulipException;
 
 import java.lang.foreign.MemorySegment;
 
 public abstract class POSIX_TERMINAL<speed_t, pid_t> {
+    protected POSIX_TERMINAL() {
+    }
+
     /// Get input baud rate.
     ///
     /// The `cfgetispeed()` function shall extract the input baud rate from the `termios` structure
@@ -16,8 +21,9 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param termios_p `termios` pointer.
     /// @return Upon successful completion, `cfgetispeed()` shall return a value of type `speed_t`
     /// representing the input baud rate.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
-    public abstract speed_t cfgetispeed(MemorySegment termios_p);
+    public abstract speed_t cfgetispeed(MemorySegment termios_p) throws TulipException;
 
     /// Get output baud rate.
     ///
@@ -32,8 +38,9 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param termios_p `termios` pointer.
     /// @return Upon successful completion, `cfgetospeed()` shall return a value of type `speed_t`
     /// representing the output baud rate.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
-    public abstract speed_t cfgetospeed(MemorySegment termios_p);
+    public abstract speed_t cfgetospeed(MemorySegment termios_p) throws TulipException;
 
     /// Set input baud rate.
     ///
@@ -56,9 +63,10 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param speed     speed.
     /// @return Upon successful completion, `cfsetispeed()` shall return 0; otherwise, -1 shall be
     /// returned, and errno may be set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
     public abstract int cfsetispeed(MemorySegment termios_p,
-                                    speed_t speed);
+                                    speed_t speed) throws TulipException;
 
     /// Set output baud rate.
     ///
@@ -81,9 +89,10 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param speed     speed.
     /// @return Upon successful completion, `cfsetospeed()` shall return 0; otherwise, it shall
     /// return -1 and errno may be set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
     public abstract int cfsetospeed(MemorySegment termios_p,
-                                    speed_t speed);
+                                    speed_t speed) throws TulipException;
 
     /// Wait for transmission of output.
     ///
@@ -109,8 +118,9 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param fildes Open file descriptor associated with the terminal.
     /// @return Upon successful completion, 0 shall be returned. Otherwise, -1 shall be returned and
     /// errno set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
-    public abstract int tcdrain(int fildes);
+    public abstract int tcdrain(int fildes) throws TulipException;
 
     /// Suspend or restart the transmission or reception of data.
     ///
@@ -151,9 +161,10 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param action Action.
     /// @return Upon successful completion, 0 shall be returned. Otherwise, -1 shall be returned and
     /// errno set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
     public abstract int tcflow(int fildes,
-                               int action);
+                               int action) throws TulipException;
 
     /// Flush non-transmitted output data, non-read input data, or both.
     ///
@@ -185,9 +196,10 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param queue_selector Queue selector.
     /// @return Upon successful completion, 0 shall be returned. Otherwise, -1 shall be returned and
     /// errno set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
     public abstract int tcflush(int fildes,
-                                int queue_selector);
+                                int queue_selector) throws TulipException;
 
     /// Get the parameters associated with the terminal.
     ///
@@ -216,9 +228,10 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param termios_p `termios` pointer.
     /// @return Upon successful completion, 0 shall be returned. Otherwise, -1 shall be returned and
     /// errno set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
     public abstract int tcgetattr(int fildes,
-                                  MemorySegment termios_p);
+                                  MemorySegment termios_p) throws TulipException;
 
     /// Get the process group ID for the session leader for the controlling terminal.
     ///
@@ -236,8 +249,9 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @return Upon successful completion, `tcgetsid()` shall return the process group ID of the
     /// session associated with the terminal. Otherwise, a value of -1 shall be returned and errno
     /// set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
-    public abstract pid_t tcgetsid(int fildes);
+    public abstract pid_t tcgetsid(int fildes) throws TulipException;
 
     /// Get the size of a terminal window.
     ///
@@ -267,9 +281,10 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param winsize_p `winsize` pointer.
     /// @return Upon successful completion, 0 shall be returned. Otherwise, -1 shall be returned and
     /// errno set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
     public abstract int tcgetwinsize(int fildes,
-                                     MemorySegment winsize_p);
+                                     MemorySegment winsize_p) throws TulipException;
 
     /// Send a break for a specific duration.
     ///
@@ -303,9 +318,10 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param duration Duration
     /// @return Upon successful completion, 0 shall be returned. Otherwise, -1 shall be returned and
     /// errno set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
     public abstract int tcsendbreak(int fildes,
-                                    int duration);
+                                    int duration) throws TulipException;
 
     /// Set the parameters associated with the terminal.
     ///
@@ -374,10 +390,11 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @param termios_p        `termios` pointer.
     /// @return Upon successful completion, 0 shall be returned. Otherwise, -1 shall be returned and
     /// errno set to indicate the error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
     public abstract int tcsetattr(int fildes,
                                   int optional_actions,
-                                  MemorySegment termios_p);
+                                  MemorySegment termios_p) throws TulipException;
 
     /// Set the size of a terminal window.
     ///
@@ -431,7 +448,8 @@ public abstract class POSIX_TERMINAL<speed_t, pid_t> {
     /// @return Upon successful completion, 0 shall be returned. Otherwise, -1 shall be returned,
     /// the terminal window size shall not be changed, and errno shall be set to indicate the
     /// error.
+    /// @throws TulipException Error while executing the function.
     /// @since 1.0
     public abstract int tcsetwinsize(int fildes,
-                                     MemorySegment winsize_p);
+                                     MemorySegment winsize_p) throws TulipException;
 }

@@ -1,4 +1,4 @@
-package org.cyanworks.tulip.posix.foreign.value;
+package org.cyanworks.tulip.posix.value;
 
 /// The c_iflag field describes the basic terminal input control.
 public abstract class POSIX_C_IFLAG<tcflag_t> {
