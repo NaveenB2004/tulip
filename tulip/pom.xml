@@ -36,8 +36,8 @@
         <dependencies>
             <dependency>
                 <groupId>org.cyanworks</groupId>
-                <artifactId>tulip-posix-linux</artifactId>
-                <version>${tulip-posix-linux.version}</version>
+                <artifactId>tulip-linux</artifactId>
+                <version>${tulip-linux.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -54,7 +54,7 @@
             <dependencies>
                 <dependency>
                     <groupId>org.cyanworks</groupId>
-                    <artifactId>tulip-posix-linux</artifactId>
+                    <artifactId>tulip-linux</artifactId>
                 </dependency>
             </dependencies>
         </profile>
@@ -69,7 +69,7 @@
             <dependencies>
                 <dependency>
                     <groupId>org.cyanworks</groupId>
-                    <artifactId>tulip-posix-linux</artifactId>
+                    <artifactId>tulip-linux</artifactId>
                 </dependency>
             </dependencies>
         </profile>
@@ -83,7 +83,7 @@
             <dependencies>
                 <dependency>
                     <groupId>org.cyanworks</groupId>
-                    <artifactId>tulip-posix-linux</artifactId>
+                    <artifactId>tulip-linux</artifactId>
                 </dependency>
             </dependencies>
         </profile>

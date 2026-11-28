@@ -1,4 +1,4 @@
-package org.cyanworks.tulip.posix.linux;
+package org.cyanworks.tulip.linux;
 
 import org.cyanworks.tulip.base.exception.TulipException;
 import org.cyanworks.tulip.spi.Terminal;

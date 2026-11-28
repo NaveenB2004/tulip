@@ -16,7 +16,7 @@
 
     <name>Tulip SPI</name>
     <description>
-        Tulip service provider interface for implementations
+        Tulip service provider interfaces for implementations.
     </description>
 
     <dependencies>
