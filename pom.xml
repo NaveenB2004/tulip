@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
-         child.project.url.inherit.append.path="false">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.cyanworks</groupId>
-    <artifactId>tulip-bom</artifactId>
-    <packaging>pom</packaging>
+    <artifactId>tulip</artifactId>
+    <packaging>jar</packaging>
     <version>1.0.0-SNAPSHOT</version>
 
-    <name>Tulip BOM</name>
-    <description>
-        Tulip Bill of Materials
-    </description>
+    <name>Tulip</name>
+    <description>A feature rich TUI library for Java</description>
     <url>https://github.com/naveenb2004/tulip</url>
     <inceptionYear>2026</inceptionYear>
 
@@ -35,9 +32,7 @@
         </developer>
     </developers>
 
-    <scm child.scm.connection.inherit.append.path="false"
-         child.scm.developerConnection.inherit.append.path="false"
-         child.scm.url.inherit.append.path="false">
+    <scm>
         <connection>scm:git:https://github.com/naveenb2004/tulip.git</connection>
         <developerConnection>scm:git:https://github.com/naveenb2004/tulip.git</developerConnection>
         <url>https://github.com/naveenb2004/tulip</url>
@@ -56,12 +51,6 @@
         <!-- maven-gpg-plugin arg -->
         <gpg-fingerprint>5BEACB09701C05927EA22BBAF086E7DB234FEDF9</gpg-fingerprint>
 
-        <!-- module versions -->
-        <tulip.version>1.0.0-SNAPSHOT</tulip.version>
-        <tulip-base.version>1.0.0-SNAPSHOT</tulip-base.version>
-        <tulip-spi.version>1.0.0-SNAPSHOT</tulip-spi.version>
-        <tulip-linux.version>1.0.0-SNAPSHOT</tulip-linux.version>
-
         <!-- dependency versions -->
         <slf4j-api.version>2.0.20</slf4j-api.version>
 
@@ -76,13 +65,6 @@
         <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
         <maven-wrapper-plugin.version>3.3.4</maven-wrapper-plugin.version>
     </properties>
-
-    <modules>
-        <module>tulip</module>
-        <module>tulip-base</module>
-        <module>tulip-spi</module>
-        <module>tulip-linux</module>
-    </modules>
 
     <dependencies>
         <dependency>
