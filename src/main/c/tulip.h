@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 typedef uint32_t tulip_err_t;
+typedef uint32_t tulip_sig_t;
 
 struct tulip_win_size {
     uint32_t cols;
@@ -16,11 +17,21 @@ struct tulip_win_size {
 #define TULIP_ERR_IN_RAW        ((tulip_err_t) 3U) // already in raw mode
 #define TULIP_ERR_NOT_IN_RAW    ((tulip_err_t) 4U) // already not in raw mode
 #define TULIP_ERR_DATA_OVRFLW   ((tulip_err_t) 5U) // data overflow while convert
+#define TULIP_ERR_REG_SIG       ((tulip_err_t) 6U) // signal handler already registered
+#define TULIP_ERR_UREG_SIG      ((tulip_err_t) 7U) // signal handler already unregistered
+#define TULIP_ERR_USUP_SIG      ((tulip_err_t) 8U) // unsupported signal
+#define TULIP_ERR_INVAL_ARG     ((tulip_err_t) 9U) // invalid argument passed
+
+#define TULIP_SIG_EXIT          ((tulip_sig_t) 0U) // ctrl+c exit
+#define TULIP_SIG_WINSIZE       ((tulip_sig_t) 1U) // window size change
 
 tulip_err_t tulip_enter_raw_mode(void);
 tulip_err_t tulip_exit_raw_mode(void);
 tulip_err_t tulip_get_win_size(struct tulip_win_size* tulip_win_size_p);
 tulip_err_t tulip_set_win_size(const struct tulip_win_size* tulip_win_size_p);
-tulip_err_t tulip_sig_handler(const void (*sig_handler_p) (uint32_t));
+tulip_err_t tulip_reg_sig_handler(const void (*tulip_sig_handler_p) (uint32_t),
+                                  const tulip_sig_t* tulip_sig_arr_p,
+                                  const unsigned int tulip_sig_count);
+tulip_err_t tulip_unreg_sig_handler(void);
 
 #endif
