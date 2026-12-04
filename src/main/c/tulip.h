@@ -29,9 +29,9 @@ tulip_err_t tulip_enter_raw_mode(void);
 tulip_err_t tulip_exit_raw_mode(void);
 tulip_err_t tulip_get_win_size(struct tulip_win_size* tulip_win_size_p);
 tulip_err_t tulip_set_win_size(const struct tulip_win_size* tulip_win_size_p);
-tulip_err_t tulip_reg_sig_handler(const void (*tulip_sig_handler_p) (uint32_t),
-                                  const tulip_sig_t* tulip_sig_arr_p,
+tulip_err_t tulip_reg_sig_handler(const tulip_sig_t* tulip_sig_arr_p,
                                   const unsigned int tulip_sig_count);
 tulip_err_t tulip_unreg_sig_handler(void);
+tulip_err_t tulip_listen_sig(const void (*tulip_sig_handler_p) (uint32_t));
 
 #endif

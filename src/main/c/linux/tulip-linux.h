@@ -2,7 +2,6 @@
 #define TULIP_LINUX_H
 
 #include "../tulip.h"
-#include <unistd.h>
 
 #define TULIP_ERR_LINUX_EBADF           ((tulip_err_t) 1000U)
 #define TULIP_ERR_LINUX_ENOTTY          ((tulip_err_t) 1001U)
