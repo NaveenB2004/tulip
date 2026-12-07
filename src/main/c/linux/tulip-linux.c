@@ -34,6 +34,10 @@ static tulip_err_t tulip_err() {
     }
 }
 
+char* tulip_get_ver(void) {
+    return TULIP_VER;
+}
+
 tulip_err_t tulip_enter_raw_mode() {
     if (term_mode == 1) return TULIP_ERR_IN_RAW;
     if (term_mode == -1) {
@@ -107,26 +111,18 @@ tulip_err_t tulip_unreg_sig_handler() {
     return TULIP_ERR_OK;
 }
 
-tulip_err_t tulip_listen_sig(const void (*tulip_sig_handler_p) (uint32_t)) {
+tulip_err_t tulip_listen_sig(void) {
     if (sig_fd == -1) return TULIP_ERR_UREG_SIG;
-    ssize_t s;
     struct signalfd_siginfo sig;
-    for (;;) {
-        s = read(sig_fd, &sig, sizeof(sig));
-        switch(s) {
-            case 0: return TULIP_ERR_OK;
-            case -1: return tulip_err();
-            case sizeof(sig):
-                switch(sig.ssi_signo) {
-                    case SIGINT:
-                        tulip_sig_handler_p(TULIP_SIG_EXIT);
-                        break;
-                    case SIGWINCH:
-                        tulip_sig_handler_p(TULIP_SIG_WINSIZE);
-                        break;
-                }
-                break;
-            default: return TULIP_ERR_KO;
-        }
+    ssize_t s = read(sig_fd, &sig, sizeof(sig));
+    switch(s) {
+         case 0: return TULIP_ERR_OK;
+         case -1: return tulip_err();
+         case sizeof(sig):
+            switch(sig.ssi_signo) {
+                case SIGINT: return TULIP_SIG_EXIT;
+                case SIGWINCH: return TULIP_SIG_WINSIZE;
+            }
+         default: return TULIP_ERR_KO;
     }
 }
