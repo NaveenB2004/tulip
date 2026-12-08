@@ -1,6 +1,8 @@
 package org.cyanworks.tulip.exception;
 
 public enum ExceptionCode {
+    INVALID_ARG,
+    LIBTULIP_INIT,
     LIBTULIP_UNSUP_PLATFORM,
     LIBTULIP_UNSUB_ARCH,
     LIBTULIP_NO_LIB,

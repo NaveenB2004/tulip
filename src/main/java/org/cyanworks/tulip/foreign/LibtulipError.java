@@ -1,6 +1,6 @@
 package org.cyanworks.tulip.foreign;
 
-public enum Error {
+public enum LibtulipError {
     TULIP_ERR_OK(0),
     TULIP_ERR_KO(1),
     TULIP_ERR_USUP(2),
@@ -10,7 +10,8 @@ public enum Error {
     TULIP_ERR_REG_SIG(6),
     TULIP_ERR_UREG_SIG(7),
     TULIP_ERR_USUP_SIG(8),
-    TULIP_ERR_INVAL_ARG(9),
+    TULIP_ERR_LISTEN_SIG(9),
+    TULIP_ERR_INVAL_ARG(10),
 
     TULIP_ERR_LINUX_EBADF(1000),
     TULIP_ERR_LINUX_ENOTTY(1001),
@@ -25,7 +26,7 @@ public enum Error {
 
     private final int value;
 
-    Error(final int value) {
+    LibtulipError(final int value) {
         this.value = value;
     }
 
@@ -33,8 +34,8 @@ public enum Error {
         return value;
     }
 
-    public static Error valueOf(final int value) {
-        for (final Error err : Error.values()) {
+    public static LibtulipError valueOf(final int value) {
+        for (final LibtulipError err : LibtulipError.values()) {
             if (err.value == value) return err;
         }
         return TULIP_ERR_KO;

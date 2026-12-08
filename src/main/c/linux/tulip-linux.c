@@ -1,7 +1,5 @@
-#define _DEFAULT_SOURCE
-
-#include "../tulip.h"
 #include "tulip-linux.h"
+#include "../tulip.h"
 
 #include <errno.h>
 #include <string.h>
@@ -108,17 +106,18 @@ tulip_err_t tulip_unreg_sig_handler() {
     return TULIP_ERR_OK;
 }
 
-tulip_err_t tulip_listen_sig(void) {
-    if (sig_fd == -1) return TULIP_ERR_UREG_SIG;
-    struct signalfd_siginfo sig;
-    ssize_t s = read(sig_fd, &sig, sizeof(sig));
+tulip_err_t tulip_listen_sig(tulip_sig_t* sig) {
+    if (sig_fd == -1) return TULIP_ERR_LISTEN_SIG;
+    struct signalfd_siginfo siginfo;
+    ssize_t s = read(sig_fd, &siginfo, sizeof(siginfo));
     switch(s) {
          case 0: return TULIP_ERR_OK;
          case -1: return tulip_err();
-         case sizeof(sig):
-            switch(sig.ssi_signo) {
-                case SIGINT: return TULIP_SIG_EXIT;
-                case SIGWINCH: return TULIP_SIG_WINSIZE;
+         case sizeof(siginfo):
+            switch(siginfo.ssi_signo) {
+                case SIGWINCH:
+                    *sig = TULIP_SIG_WINSIZE;
+                    return TULIP_ERR_OK;
             }
          default: return TULIP_ERR_KO;
     }

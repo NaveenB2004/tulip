@@ -1,9 +1,10 @@
 #ifndef TULIP_LINUX_H
 #define TULIP_LINUX_H
 
-#include "../tulip.h"
-
+#define _DEFAULT_SOURCE
 #define TULIP_VER "linux-1.0.0"
+
+#include "../tulip.h"
 
 #define TULIP_ERR_LINUX_EBADF           ((tulip_err_t) 1000U)
 #define TULIP_ERR_LINUX_ENOTTY          ((tulip_err_t) 1001U)
