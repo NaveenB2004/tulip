@@ -4,26 +4,26 @@ public final class TulipException extends Exception {
     private final ExceptionCode exceptionCode;
 
     public TulipException(final ExceptionCode exceptionCode) {
-        super();
+        super(exceptionCode.name());
         this.exceptionCode = exceptionCode;
     }
 
     public TulipException(final ExceptionCode exceptionCode,
                           final String message) {
-        super(message);
+        super("[" + exceptionCode.name() + "] " + message);
         this.exceptionCode = exceptionCode;
     }
 
     public TulipException(final ExceptionCode exceptionCode,
                           final String message,
                           final Throwable cause) {
-        super(message, cause);
+        super("[" + exceptionCode.name() + "] " + message, cause);
         this.exceptionCode = exceptionCode;
     }
 
     public TulipException(final ExceptionCode exceptionCode,
                           final Throwable cause) {
-        super(cause);
+        super("[" + exceptionCode.name() + "]", cause);
         this.exceptionCode = exceptionCode;
     }
 

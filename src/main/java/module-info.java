@@ -1,4 +1,4 @@
-module org.cyanworkstulip {
+module org.cyanworks.tulip {
     requires org.slf4j;
 
     exports org.cyanworks.tulip;

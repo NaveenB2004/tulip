@@ -84,9 +84,6 @@ tulip_err_t tulip_reg_sig_handler(const tulip_sig_t* tulip_sig_arr_p,
     sigemptyset(&osig_mask);
     for (int i = 0; i < tulip_sig_count; i++) {
         switch(tulip_sig_arr_p[i]) {
-            case TULIP_SIG_EXIT:
-                sigaddset(&sig_mask, SIGINT);
-                break;
             case TULIP_SIG_WINSIZE:
                 sigaddset(&sig_mask, SIGWINCH);
                 break;

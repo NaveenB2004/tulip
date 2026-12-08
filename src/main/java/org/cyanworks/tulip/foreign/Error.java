@@ -32,4 +32,11 @@ public enum Error {
     public int getValue() {
         return value;
     }
+
+    public static Error valueOf(final int value) {
+        for (final Error err : Error.values()) {
+            if (err.value == value) return err;
+        }
+        return TULIP_ERR_KO;
+    }
 }

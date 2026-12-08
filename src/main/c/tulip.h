@@ -22,8 +22,7 @@ struct tulip_win_size {
 #define TULIP_ERR_USUP_SIG      ((tulip_err_t) 8U) // unsupported signal
 #define TULIP_ERR_INVAL_ARG     ((tulip_err_t) 9U) // invalid argument passed
 
-#define TULIP_SIG_EXIT          ((tulip_sig_t) 0U) // ctrl+c exit
-#define TULIP_SIG_WINSIZE       ((tulip_sig_t) 1U) // window size change
+#define TULIP_SIG_WINSIZE       ((tulip_sig_t) 0U) // window size change
 
 char* tulip_get_ver(void);
 tulip_err_t tulip_enter_raw_mode(void);
