@@ -1,7 +1,7 @@
 package org.cyanworks.tulip.foreign;
 
 public enum LibtulipSignal {
-    TULIP_SIG_WINSIZE(0);
+    TULIP_SIG_WINSIZE(1);
 
     private final int value;
 

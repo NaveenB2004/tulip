@@ -7,8 +7,8 @@ typedef uint32_t tulip_err_t;
 typedef uint32_t tulip_sig_t;
 
 struct tulip_win_size {
-    uint32_t cols;
     uint32_t rows;
+    uint32_t cols;
 };
 
 #define TULIP_ERR_OK            ((tulip_err_t) 0U) // no error
@@ -20,10 +20,11 @@ struct tulip_win_size {
 #define TULIP_ERR_REG_SIG       ((tulip_err_t) 6U) // signal handler already registered
 #define TULIP_ERR_UREG_SIG      ((tulip_err_t) 7U) // signal handler already unregistered
 #define TULIP_ERR_USUP_SIG      ((tulip_err_t) 8U) // unsupported signal
-#define TULIP_ERR_LISTEN_SIG    ((tulip_err_t) 9U) // err on listening to signals
-#define TULIP_ERR_INVAL_ARG     ((tulip_err_t) 10U) // invalid argument passed
+#define TULIP_ERR_SIG_ERR       ((tulip_err_t) 9U) // err while registering signal
+#define TULIP_ERR_LISTEN_SIG    ((tulip_err_t) 10U) // err on listening to signals
+#define TULIP_ERR_INVAL_ARG     ((tulip_err_t) 11U) // invalid argument passed
 
-#define TULIP_SIG_WINSIZE       ((tulip_sig_t) 0U) // window size change
+#define TULIP_SIG_WINSIZE       ((tulip_sig_t) 1U) // window size change
 
 char* tulip_get_ver(void);
 tulip_err_t tulip_enter_raw_mode(void);

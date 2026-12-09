@@ -20,8 +20,8 @@ public final class Libtulip {
     private static SymbolLookup libtulip;
 
     private static final MemorySegment winSize;
-    private static final VarHandle winSizeCols;
     private static final VarHandle winSizeRows;
+    private static final VarHandle winSizeCols;
     private static final MemorySegment signal;
 
     private Libtulip() {
@@ -33,11 +33,11 @@ public final class Libtulip {
         linker = Linker.nativeLinker();
 
         final StructLayout winSizeStruct = MemoryLayout.structLayout(
-                ValueLayout.JAVA_INT.withName("cols"),
-                ValueLayout.JAVA_INT.withName("rows"));
+                ValueLayout.JAVA_INT.withName("rows"),
+                ValueLayout.JAVA_INT.withName("cols"));
         winSize = arena.allocate(winSizeStruct);
-        winSizeCols = winSizeStruct.varHandle(MemoryLayout.PathElement.groupElement("cols"));
         winSizeRows = winSizeStruct.varHandle(MemoryLayout.PathElement.groupElement("rows"));
+        winSizeCols = winSizeStruct.varHandle(MemoryLayout.PathElement.groupElement("cols"));
         signal = arena.allocate(ValueLayout.JAVA_INT);
     }
 
@@ -167,7 +167,7 @@ public final class Libtulip {
             final LibtulipError err = LibtulipError.valueOf(ret);
             if (err != LibtulipError.TULIP_ERR_OK)
                 throw new TulipException(ExceptionCode.LIBTULIP_RET_ERR, err.name());
-            return new WinSize((int) winSizeCols.get(winSize, 0L), (int) winSizeRows.get(winSize, 0L));
+            return new WinSize((int) winSizeRows.get(winSize, 0L), (int) winSizeCols.get(winSize, 0L));
         } finally {
             lock.unlock();
         }
@@ -184,8 +184,8 @@ public final class Libtulip {
                     .orElseThrow(() -> new TulipException(ExceptionCode.LIBTULIP_NO_SYMBOL));
             final FunctionDescriptor fd = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS);
             final MethodHandle mh = linker.downcallHandle(ms, fd);
-            winSizeCols.set(Libtulip.winSize, 0L, winSize.cols());
             winSizeRows.set(Libtulip.winSize, 0L, winSize.rows());
+            winSizeCols.set(Libtulip.winSize, 0L, winSize.cols());
             final int ret;
             try {
                 ret = (int) mh.invokeExact(Libtulip.winSize);
