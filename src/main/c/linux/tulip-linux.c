@@ -128,6 +128,9 @@ tulip_err_t tulip_unreg_sig_handler() {
     }
     free(sig_arr_p);
     sig_arr_p = NULL;
+    for (int i = 0; i < 2; i++) {
+        if (close(sig_pipe[i]) == -1) return tulip_err();
+    }
     return TULIP_ERR_OK;
 }
 
