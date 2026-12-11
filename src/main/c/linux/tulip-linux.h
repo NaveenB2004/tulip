@@ -6,6 +6,7 @@
 
 #include "../tulip.h"
 
+// libtulip-linux errors
 #define TULIP_ERR_LINUX_EBADF           ((tulip_err_t) 1000U)
 #define TULIP_ERR_LINUX_ENOTTY          ((tulip_err_t) 1001U)
 #define TULIP_ERR_LINUX_EINTR           ((tulip_err_t) 1002U)

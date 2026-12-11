@@ -23,7 +23,7 @@ struct sig_item* sig_arr_p   = NULL;
 int              sig_count   = 0;
 int              sig_pipe[2];
 
-static tulip_err_t tulip_err() {
+static tulip_err_t TULIP_ERR {
     switch(errno) {
         case EBADF:     return TULIP_ERR_LINUX_EBADF;
         case ENOTTY:    return TULIP_ERR_LINUX_ENOTTY;
@@ -50,18 +50,18 @@ char* tulip_get_ver(void) {
 tulip_err_t tulip_enter_raw_mode() {
     if (term_mode == 1) return TULIP_ERR_IN_RAW;
     if (term_mode == -1) {
-        if (tcgetattr(0, &old_termios) == -1) return tulip_err();
+        if (tcgetattr(0, &old_termios) == -1) return TULIP_ERR;
         memcpy(&new_termios, &old_termios, sizeof(struct termios));
         cfmakeraw(&new_termios);
     }
-    if (tcsetattr(0, TCSAFLUSH, &new_termios) == -1) return tulip_err();
+    if (tcsetattr(0, TCSAFLUSH, &new_termios) == -1) return TULIP_ERR;
     term_mode = 1;
     return TULIP_ERR_OK;
 }
 
 tulip_err_t tulip_exit_raw_mode() {
     if (term_mode != 1) return TULIP_ERR_NOT_IN_RAW;
-    if (tcsetattr(0, TCSAFLUSH, &old_termios) == -1) return tulip_err();
+    if (tcsetattr(0, TCSAFLUSH, &old_termios) == -1) return TULIP_ERR;
     term_mode = 0;
     return TULIP_ERR_OK;
 }
@@ -69,7 +69,7 @@ tulip_err_t tulip_exit_raw_mode() {
 tulip_err_t tulip_get_win_size(struct tulip_win_size* tulip_win_size_p) {
     if (tulip_win_size_p == NULL) return TULIP_ERR_INVAL_ARG;
     struct winsize winsize = {0};
-    if (ioctl(0, TIOCGWINSZ, &winsize) == -1) return tulip_err();
+    if (ioctl(0, TIOCGWINSZ, &winsize) == -1) return TULIP_ERR;
     tulip_win_size_p -> rows = winsize.ws_row;
     tulip_win_size_p -> cols = winsize.ws_col;
     return TULIP_ERR_OK;
@@ -80,7 +80,7 @@ tulip_err_t tulip_set_win_size(const struct tulip_win_size* tulip_win_size_p) {
     struct winsize winsize = {0};
     winsize.ws_row = tulip_win_size_p -> rows;
     winsize.ws_col = tulip_win_size_p -> cols;
-    if (ioctl(0, TIOCSWINSZ, &winsize) == -1) return tulip_err();
+    if (ioctl(0, TIOCSWINSZ, &winsize) == -1) return TULIP_ERR;
     return TULIP_ERR_OK;
 }
 
@@ -89,10 +89,10 @@ tulip_err_t tulip_reg_sig_handler(const tulip_sig_t* tulip_sig_arr_p,
     if (tulip_sig_arr_p == NULL) return TULIP_ERR_INVAL_ARG;
     if (sig_arr_p != NULL) return TULIP_ERR_REG_SIG;
 
-    if (pipe(sig_pipe) == -1) return tulip_err();
+    if (pipe(sig_pipe) == -1) return TULIP_ERR;
     int flags = fcntl(sig_pipe[1], F_GETFL);
-    if (flags < 0) return tulip_err();
-    if (fcntl(sig_pipe[1], F_SETFL, flags | O_NONBLOCK) == -1) return tulip_err();
+    if (flags < 0) return TULIP_ERR;
+    if (fcntl(sig_pipe[1], F_SETFL, flags | O_NONBLOCK) == -1) return TULIP_ERR;
 
     struct sigaction sa;
     sa.sa_handler = tulip_sig_catch;
@@ -124,17 +124,18 @@ tulip_err_t tulip_unreg_sig_handler() {
     if (sig_arr_p == NULL) return TULIP_ERR_UREG_SIG;
     for (int i = 0; i < sig_count; i++) {
         if (sigaction(sig_arr_p[i].sig, &sig_arr_p[i].osa, NULL))
-            return tulip_err();
+            return TULIP_ERR;
     }
     free(sig_arr_p);
     sig_arr_p = NULL;
     for (int i = 0; i < 2; i++) {
-        if (close(sig_pipe[i]) == -1) return tulip_err();
+        if (close(sig_pipe[i]) == -1) return TULIP_ERR;
     }
     return TULIP_ERR_OK;
 }
 
 tulip_err_t tulip_listen_sig(tulip_sig_t* sig) {
+    if (sig_arr_p == NULL) return TULIP_ERR_UREG_SIG;
     int tmp_sig;
     ssize_t c = read(sig_pipe[0], &tmp_sig, sizeof(tmp_sig));
     switch(c) {
